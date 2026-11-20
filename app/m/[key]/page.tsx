@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { WalletButtons } from '@/components/member/WalletButtons';
 import { MemberTasks } from '@/components/member/MemberTasks';
 import { SentInList } from '@/components/member/SentInList';
 import { memberCount } from '@/lib/attendance';
@@ -12,6 +13,7 @@ import { qrSvg } from '@/lib/qr';
 import { hit } from '@/lib/rate-limit';
 import { standingFor } from '@/lib/submit';
 import { openFor } from '@/lib/tasks';
+import { walletAvailable, walletPlatforms } from '@/lib/wallet';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: copy.app.title };
@@ -60,6 +62,8 @@ export default async function MemberPage({ params }: { params: Promise<{ key: st
         <p className="mt-5 text-center text-lg font-semibold">{m.qrCaption}</p>
         <p className="mt-1 text-center text-sm text-paper/70">{m.saveTip}</p>
       </div>
+
+      {walletAvailable() && <WalletButtons pageKey={key} platforms={walletPlatforms()} />}
 
       <p data-testid="count" className="mt-8 rounded-xl border-2 border-paper/25 px-4 py-3 text-base">
         {count.meetingDays === 0
