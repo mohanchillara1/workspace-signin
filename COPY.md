@@ -335,6 +335,16 @@ Strings with a name or a number in them are shown with sample values, once for o
 | `handoutPool` | Up for grabs |
 | `waitingCount` | 1 waiting for a check<br>3 waiting for a check |
 | `takeBack` | Put back up for grabs |
+| `filterSubteam` | Subteam |
+| `filterEverySubteam` | Every subteam |
+| `groupLabel` | Show as |
+| `groupNone` | One list, newest first |
+| `groupSubteam` | Grouped by subteam |
+| `filterGo` | Go |
+| `filterShowing` | Showing {shown} of {all} tasks. |
+| `filterShowAll` | Show all |
+| `filterNone` | No tasks for Test M.. |
+| `groupNoSubteam` | For people, or up for grabs |
 | `saved` | Saved. |
 | `published` | Published. |
 | `closed` | Closed. |
