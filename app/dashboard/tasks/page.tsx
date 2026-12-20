@@ -74,10 +74,11 @@ export default async function TasksPage({
       </p>
 
       {all.length > 0 && (
-        <form method="get" className="mt-6 flex flex-wrap items-end gap-3">
-          <div>
+        // Keyed on the address, so after a link back to this page the dropdowns show what is in effect, not the last pick.
+        <form key={`${subteam?.id ?? ''}|${grouped}`} method="get" className="mt-6 flex flex-wrap items-end gap-3">
+          <div className="max-w-full">
             <label className="label" htmlFor="subteam">{t.filterSubteam}</label>
-            <select id="subteam" name="subteam" defaultValue={subteam?.id ?? ''} className="field !w-auto">
+            <select id="subteam" name="subteam" defaultValue={subteam?.id ?? ''} className="field !w-auto max-w-full">
               <option value="">{t.filterEverySubteam}</option>
               {subteams.map((s) => (
                 <option key={s.id} value={s.id}>
